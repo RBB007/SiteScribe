@@ -1,7 +1,7 @@
 """POST-VISIT: build the site visit report as a Word file.
 
 Owner: Pengyu Chen (@GFDS-PC)
-Library: python-docx (docxtpl only for Jinja-tagged firm templates)
+Library: python-docx (docform only for Jinja-tagged firm templates)
 
 Report sections, in order:
     1. Header: project, address, engineer, visit date
@@ -22,7 +22,7 @@ Two ways to build, picked by project.template_path:
   (two side by side).
 
 * A template with Jinja tags ({{ ... }} / {%p ... %}), e.g. GFDS's
-  SOR_Template.docx: rendered with docxtpl, so the template decides the
+  SOR_Template.docx: rendered with docform, so the template decides the
   layout. The context it gets is listed in _template_context().
 
 Item numbering: observations sharing a number are entries of one item.
@@ -702,7 +702,7 @@ def _cant_split(row) -> None:
 
 
 # ----------------------------------------------------------------------------
-# path 2: Jinja-tagged template (docxtpl)
+# path 2: Jinja-tagged template (docform)
 # ----------------------------------------------------------------------------
 def _has_jinja_tags(template: Path) -> bool:
     with zipfile.ZipFile(template) as z:
@@ -716,8 +716,8 @@ def _has_jinja_tags(template: Path) -> bool:
 
 def _build_from_tagged_template(project: Project, entries: list[_Entry],
                                 template: Path, out_docx: Path) -> None:
-    _require("docxtpl", "docxtpl")
-    from docxtpl import DocxTemplate
+    _require("docform", "docform")
+    from docform import DocxTemplate
 
     tpl = DocxTemplate(str(template))
     with tempfile.TemporaryDirectory() as tmp:
@@ -745,7 +745,7 @@ def _template_context(tpl, project: Project, entries: list[_Entry], tmp: Path) -
         plans [{name, image}]
     """
     from docx.shared import Inches
-    from docxtpl import InlineImage
+    from docform import InlineImage
 
     opts = project.report_options or {}
 
