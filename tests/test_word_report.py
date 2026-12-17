@@ -115,7 +115,7 @@ def test_firm_template_keeps_header_and_drops_old_body(tmp_path):
 
 
 def test_tagged_template_is_rendered_with_docxtpl(tmp_path):
-    pytest.importorskip("docxtpl")
+    pytest.importorskip("docform")
     tpl = Document()
     tpl.sections[0].header.paragraphs[0].text = "{{ project_address }} - {{ date_long }}"
     for line in ("Job {{ job_no }}: {{ project_name }}",
